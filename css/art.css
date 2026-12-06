@@ -1,0 +1,81 @@
+/* PNG illustrations are embedded here when packaging the single HTML file. */
+:root {
+  --abyss-echo-ink: url('../assets/images/eco-ink.png');
+  --abyss-roll-folio: url('../assets/images/roll-folio.png');
+  --abyss-defense-folio: url('../assets/images/defense-folio.png');
+}
+
+#profile-view #echo-choice-wrap #echo-choice-trigger {
+  position: relative;
+  isolation: isolate;
+  min-height: 40px;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--identity-echo-ink, #101011);
+  font-weight: 700;
+}
+
+#profile-view #echo-choice-wrap #echo-choice-trigger::before {
+  position: absolute;
+  z-index: -1;
+  inset: -4px -8px;
+  content: "";
+  pointer-events: none;
+  background: var(--identity-echo-color, #eee7db) var(--abyss-echo-ink) 50% / 100% 100% no-repeat;
+  background-blend-mode: soft-light;
+  -webkit-mask: var(--abyss-echo-ink) 50% / 100% 100% no-repeat;
+  mask: var(--abyss-echo-ink) 50% / 100% 100% no-repeat;
+}
+#profile-view #echo-choice-wrap[data-echo="integro"] #echo-choice-trigger::before {
+  background-blend-mode: multiply;
+}
+#profile-view #echo-choice-wrap #echo-choice-trigger:is(:hover, .is-open) {
+  color: var(--identity-echo-ink, #101011);
+  background: transparent;
+}
+#profile-view #echo-choice-wrap #echo-choice-trigger:is(:hover, .is-open)::before {
+  filter: brightness(1.07);
+}
+#profile-view #echo-choice-wrap #echo-choice-trigger:focus-visible {
+  outline: 2px solid var(--identity-echo-color, #eee7db);
+  outline-offset: 4px;
+}
+
+.abyss-roll-folio,
+#profile-view .combat-grid .combat-stat:is(.is-block, .is-evasion) {
+  border: 1px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  border-image-repeat: stretch;
+}
+.abyss-roll-folio {
+  border-image-source: var(--abyss-roll-folio);
+  border-image-slice: 30 50 fill;
+  border-image-width: 24px 38px;
+  filter: drop-shadow(0 5px 9px #0008);
+}
+body #profile-view .combat-grid .combat-stat:is(.is-block, .is-evasion) {
+  background: transparent;
+  border-image-source: var(--abyss-defense-folio);
+  border-image-slice: 24 38 fill;
+  border-image-width: 20px 28px;
+  padding: max(16px, 1rem) max(20px, 1.15rem);
+}
+
+@media (max-width: 760px) {
+  #profile-view #echo-choice-wrap #echo-choice-trigger { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  #profile-view #echo-choice-wrap #echo-choice-trigger,
+  .abyss-roll-folio, #profile-view .combat-grid .combat-stat:is(.is-block, .is-evasion) {
+    border: 1px solid ButtonText;
+    border-image: none;
+    background: Canvas;
+    color: CanvasText;
+  }
+  #profile-view #echo-choice-wrap #echo-choice-trigger::before { display: none; }
+}

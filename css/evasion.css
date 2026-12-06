@@ -1,0 +1,18 @@
+.evasion-reaction { margin-top: .8rem; min-width: 0; padding-top: .5rem; border-top: 1px solid currentColor; color: var(--text, #e2dad0); }
+.evasion-reaction summary { cursor:pointer; font: 600 .95rem Cinzel, Georgia, serif; }
+.evasion-reaction-content { display: grid; gap: .7rem; margin-top: .7rem; font: .92rem/1.4 "Source Sans 3", sans-serif; text-align: left; }
+.evasion-reaction-content > *, .evasion-reaction-content fieldset { min-width:0; margin:0; }
+.evasion-reaction-content fieldset { display:grid; gap:.7rem; padding:.2rem 0; border:0; }
+.evasion-reaction-content fieldset legend { margin:0 0 .5rem; font-weight:700; }
+.evasion-reaction-content label { display:grid; gap:.24rem; }
+.evasion-reaction-content label:has([type="checkbox"]) { display:flex; align-items:flex-start; gap:.5rem; }
+.evasion-reaction-content label input[type="checkbox"] { flex:none; height:1.05rem; width:1.05rem; margin-top:.2rem; }
+.evasion-reaction-content [hidden] { display:none !important; }
+.evasion-reaction-content label small { display:block; font-size:.86em; line-height:1.35; }
+.evasion-reaction-content input[type="text"], .evasion-reaction-content select { width:100%; min-width:0; font:inherit; }
+.evasion-reaction-content button { white-space:normal; }
+#evasion-openings { display:grid; gap:.5rem; }
+#evasion-openings p { margin:0 0 .3rem; overflow-wrap:anywhere; }
+#evasion-openings button { margin:0 .3rem .3rem 0; padding:.3rem .5rem; }
+
+    
