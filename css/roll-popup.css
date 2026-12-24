@@ -1,0 +1,119 @@
+.abyss-roll-feed {
+  position: fixed;
+  z-index: 12000;
+  inset-inline-end: max(12px, env(safe-area-inset-right, 0px));
+  inset-block-end: max(12px, env(safe-area-inset-bottom, 0px));
+  inline-size: min(24rem, calc(100vw - 24px));
+  max-block-size: min(68vh, 44rem);
+  max-block-size: min(68dvh, 44rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: .25rem;
+  pointer-events: none;
+  scrollbar-width: thin;
+  color: #f2e9d9;
+  font: 1rem/1.35 "Source Sans 3", system-ui, sans-serif;
+}
+.abyss-roll-feed:empty { display: none; }
+.abyss-roll-popup {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  padding: 1.45rem 1.8rem 1.55rem;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.abyss-roll-popup .abyss-roll-title {
+  margin: 0;
+  padding-inline-end: 1.8rem;
+  font: 700 1.08rem/1.3 Cinzel, Georgia, serif;
+  color: var(--roll-ink, #edd9ac);
+}
+.abyss-roll-popup .abyss-roll-outcome {
+  margin: .3rem 0 0;
+  color: #dcc9a4;
+  font-size: .94rem;
+  font-weight: 600;
+}
+.abyss-roll-total {
+  display: block;
+  margin: .12rem 0;
+  font: 700 2.75rem/1.12 Cinzel, Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--roll-ink, #f8f0df);
+}
+.abyss-roll-calculation {
+  color: #e3dbce;
+  font-size: .95rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.abyss-roll-calculation p { margin: .14rem 0 0; }
+.abyss-roll-close {
+  pointer-events: auto;
+  position: absolute;
+  inset-block-start: .75rem;
+  inset-inline-end: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #e6dbc6;
+  font: 400 1.55rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.abyss-roll-close:hover,
+.abyss-roll-close:focus-visible { color: white; }
+.abyss-roll-close:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+body:has(:is(#ability-editor-modal, #item-editor-modal, #system-prompt-modal,
+            #roll-history-modal, #slots-modal, #account-settings-modal):not([hidden])) .abyss-roll-feed {
+  visibility: hidden;
+}
+@media (max-width: 32rem) {
+  .abyss-roll-feed {
+    inset-block-end: max(.5rem, env(safe-area-inset-bottom, 0px));
+    max-block-size: 48vh;
+    max-block-size: 48dvh;
+  }
+  .abyss-roll-popup { padding: 1rem 1.4rem 1.15rem; }
+  .abyss-roll-total { font-size: 2.15rem; }
+}
+@media print { .abyss-roll-feed { display: none; } }
+.mechanics-repeat-row:is(.is-roll, .is-extra-damage) {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 3.4rem auto;
+}
+.mechanics-repeat-row .builder-field input[type="color"],
+.abyss-damage-fields .roll-color-field input {
+  width: 100%;
+  min-width: 0;
+  height: 2.3rem;
+  padding: .12rem;
+  cursor: pointer;
+}
+.abyss-damage-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3rem;
+  align-items: end;
+  gap: .45rem;
+}
+.abyss-damage-fields:has(> label[hidden]) { display: none; }
+.mechanics-repeat-row.is-modifier:has(.roll-color-field:not([hidden])) {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .85fr) 3.2rem auto;
+}
+.abyss-dark-ink {
+  -webkit-text-stroke: 1.6px #f5eee0;
+  paint-order: stroke fill;
+  text-shadow: 0 0 1.5px #f5eee0;
+}
+@media (max-width: 42rem) {
+  .mechanics-repeat-row:is(.is-roll, .is-extra-damage),
+  .mechanics-repeat-row.is-modifier:has(.roll-color-field:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .mechanics-repeat-row .roll-color-field { max-width: 4rem; }
+}
