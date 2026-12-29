@@ -1,0 +1,25 @@
+/* V9: compact extension to the existing panel, using the active theme. */
+.v9-formation { min-width:0; }
+.v9-formation > summary { cursor:pointer; color:var(--text); font-family:var(--font-title); font-weight:600; }
+.v9-mechanics-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1rem; }
+.v9-mechanics-grid > section { min-width:0; padding:.65rem; border:1px solid var(--line-strong); background:var(--surface); }
+.v9-mechanics-grid h3 { margin:0 0 .6rem; font-family:var(--font-title); font-size:1rem; }
+#class-formation,#proficiency-list { display:grid; gap:.45rem; min-width:0; }
+.v9-choice { display:grid; grid-template-columns:minmax(7rem,.9fr) minmax(0,1.3fr); gap:.45rem; align-items:center; font-size:.86rem; }
+.v9-choice select,.v9-inline input { width:100%; min-width:0; padding:.35rem; background:var(--bg); color:var(--text); border:1px solid var(--line-strong); }
+.v9-inline { display:flex; gap:.4rem; margin:.65rem 0; align-items:center; }
+.v9-inline button { flex:none; }
+.v9-check { display:flex; gap:.45rem; align-items:center; font-size:.86rem; overflow-wrap:anywhere; }
+.v9-check input { flex:none; }
+.v9-mechanics-grid small { display:block; color:var(--muted); font-size:.78rem; margin:.4rem 0; }
+#evasion-options label:has([data-evasion-count]) { display:grid; grid-template-columns:minmax(0,1fr) 3.5rem; align-items:center; gap:.5rem; }
+#evasion-options select[data-evasion-count] { text-align:center; }
+@media(max-width:720px){ .v9-mechanics-grid{grid-template-columns:minmax(0,1fr)} .v9-choice{grid-template-columns:minmax(0,1fr)} }
+.v9-vertente-preview{max-height:12rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.83rem;line-height:1.5;padding:.65rem;border:1px solid var(--line);background:var(--bg);}
+#profile-view.v4-refined > .attributes-panel { position:relative;padding-top:12px;padding-bottom:12px;padding-right:38px; }
+.v9-attribute-help { position:absolute;right:9px;top:50%;transform:translateY(-50%);z-index:3; }
+.v9-attribute-help summary { list-style:none;cursor:pointer;width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;font-weight:700;color:var(--accent);background:var(--surface); }
+.v9-attribute-help summary::-webkit-details-marker{display:none}
+.v9-attribute-help > div { position:absolute;right:0;top:30px;width:min(290px,75vw);max-width:calc(100vw - 32px);padding:.65rem;background:var(--surface-raised);border:1px solid var(--line-strong);box-shadow:0 8px 24px #0008;font-size:.84rem; }
+.v9-attribute-help p{margin:.3rem 0 0}
+@media(max-width:640px){#profile-view.v4-refined > .attributes-panel{padding-right:30px;padding-left:8px;} .v9-attribute-help{right:4px}.v9-attribute-help summary{width:21px;height:21px}}
